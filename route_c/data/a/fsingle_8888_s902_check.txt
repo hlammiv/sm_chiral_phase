@@ -1,0 +1,2 @@
+# f_single dims=(8, 8, 8, 8) pairs 0..0 seed=902 npole=6 dtype=complex64 nb=32 nproc=1
+conf 0: F5=+9.9732582434e-04 4320*F5=+4.30844756e+00  [3481s] total 3481s

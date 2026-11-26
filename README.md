@@ -32,7 +32,7 @@ argument is given.
 | `accel/synth/circ_an.py` | Bootstrap analysis of `circle_fast.py` output |
 | `accel/synth/gauge_loc.py` | Locality of the gauge variation of the phase |
 | `accel/impl_hw/`, `accel/algebraic/kramers.py` | Kernels used by the above: wide-batch and single-precision variants, halving of the probe set |
-| `fitM4.py` | Volume dependence of `M` and fits (reads per-configuration results, which are not part of this repository) |
+| `fitM4.py` | Volume dependence of `M` and fits; reads the data described below. `python3 -I fitM4.py` |
 | `sm_weights.py` | Group-theory weights for the leading-order estimate with the full SU(3)xSU(2)xU(1) gauge group |
 | `sm_check/` | Independent check of the weights and a test of the nonabelian fifth-order phase by exact diagonalization on small lattices |
 
@@ -49,6 +49,16 @@ argument is given.
 | `kbar.py`, `test_kbar.py` | Fixed-order construction of the gauge-invariant current of Lüscher's measure (development code) |
 | `misumi_check.py`, `misumi_cont.py` | Lattice fifth-order phase on the smooth Abelian background of arXiv:2611.27307, and an independent implementation of its continuum value |
 | `val_poly.py`, `symchk.py`, `common.py` | Cross-validation of the vertex against `f5_fast.py`, symmetry checks, shared helpers |
+
+## Data
+
+| Location | Content |
+|---|---|
+| `route_c/data/` | Per-configuration results: `F5` on single configurations (`f5*`, `fsingle*`) and circle-estimator pairs (`circle*`), for `L = 5` to `10`. The subfolders `a/` and `b/` are independent sets of runs |
+| `diag/out/` | Per-sample estimates of `S5/V`: `L<L>_c5*` on an `L^4` lattice, `inf<N>_c5*` in infinite volume (`_m05`, `_m10`, `_m15` label the Wilson mass `m0 = -0.5, -1, -1.5`), and the output of `misumi_check.py` |
+| `diag/c3det/out/` | Per-sample estimates of `S3/V` from `run.py`, `run2.py` and `run2m.py` (first column), with the sampler settings in the header line |
+
+File names end in the random seed. Samples from files of the same kind are pooled.
 
 Each file starts with a docstring giving its conventions and usage. Some docstrings refer to development
 files which are not part of this repository.

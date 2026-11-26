@@ -1,6 +1,6 @@
-"""M(L) = <(4320 F5)^2> vs volume, all data (11-24). Inputs in route_c/data/ (copied from lenore/loranne/laptop).
-L=4: chaos_split (hardcoded); L=5,6: circle Mc (lenore+loranne pair files, deduplicated by pair index); L>=7: single-F configs
-(production f5/f5fast + f_single), F^2 averaged.  S3 from the deterministic tadpole code (hardcoded, topic4_plan.md); c5_inf from diag/out.
+"""M(L) = <(4320 F5)^2> vs volume, all data (11-24). Inputs in route_c/data/ (subfolders a/, b/: independent sets of runs).
+L=4: chaos_split (hardcoded); L=5,6: circle Mc (pair files of both sets, deduplicated by pair index); L>=7: single-F configs
+(production f5/f5fast + f_single), F^2 averaged.  S3 from the deterministic tadpole code (hardcoded); c5_inf from diag/out.
 usage: python3 -I fitM4.py"""
 import re, glob, os, numpy as np
 here = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(here, 'data')
@@ -16,15 +16,15 @@ def circ(pat):
 M = {4: (9.15, 1.02, 'chaos_split 300')}
 for L in (5, 6):
     x = circ(f'*/circle_{L}{L}{L}{L}_*.txt'); m, e = boot(x); M[L] = (m, e, f'circle {len(x)} pairs')
-src = {7: ['lenore/f5_7x7x7x7_s901.txt', 'lenore/fsingle_7777_s917.txt', 'loranne/fsingle_7777_s927.txt', 'loranne/fsingle_7777_s937.txt'],
-       8: ['lenore/f5fast_8x8x8x8_s902.txt', 'loranne/f5fast_np6_8x8x8x8_s905.txt', 'lenore/f5fast_np6_8x8x8x8_s906.txt', 'lenore/fsingle_8888_s907.txt', 'loranne/fsingle_8888_s908.txt'],
-       9: ['lenore/f5fast_np6_9x9x9x9_s904.txt', 'lenore/fsingle_9999_s919.txt', 'fsingle_9999_s929.txt'],
-       10: ['lenore/f5fast_np6_10x10x10x10_s903.txt', 'lenore/fsingle_10101010_s920.txt', 'loranne/fsingle_10101010_s930.txt']}
+src = {7: ['a/f5_7x7x7x7_s901.txt', 'a/fsingle_7777_s917.txt', 'b/fsingle_7777_s927.txt', 'b/fsingle_7777_s937.txt'],
+       8: ['a/f5fast_8x8x8x8_s902.txt', 'b/f5fast_np6_8x8x8x8_s905.txt', 'a/f5fast_np6_8x8x8x8_s906.txt', 'a/fsingle_8888_s907.txt', 'b/fsingle_8888_s908.txt'],
+       9: ['a/f5fast_np6_9x9x9x9_s904.txt', 'a/fsingle_9999_s919.txt', 'fsingle_9999_s929.txt'],
+       10: ['a/f5fast_np6_10x10x10x10_s903.txt', 'a/fsingle_10101010_s920.txt', 'b/fsingle_10101010_s930.txt']}
 for L, fs in src.items():
     x = F([os.path.join(D, f) for f in fs])**2; m, e = boot(x); M[L] = (m, e, f'{len(x)} cfg')
 S3 = {5: (1.27, .19), 6: (1.85, .44), 7: (3.88, 1.09), 8: (3.48, .29), 9: (6.24, 2.17), 10: (8.0, 1.1), 11: (10.98, 2.27), 12: (15.26, 2.59)}
 dd = os.path.join(here, '..', 'diag', 'out')
-c5x = np.concatenate([np.loadtxt(f, comments='#', ndmin=1) for f in sorted(set(glob.glob(dd + '/inf8_c5_s310*.txt') + glob.glob(dd + '/inf8_c5_m10_s53*.txt') + glob.glob(dd + '/lor/inf8_c5_m10_s53*.txt')))])
+c5x = np.concatenate([np.loadtxt(f, comments='#', ndmin=1) for f in sorted(set(glob.glob(dd + '/inf8_c5_s310*.txt') + glob.glob(dd + '/inf8_c5_m10_s53*.txt') + glob.glob(dd + '/b/inf8_c5_m10_s53*.txt')))])
 c5, c5e = c5x.mean(), c5x.std()/len(c5x)**.5
 Lp = np.array([8, 9, 10, 11, 12.]); s3v = np.array([S3[int(L)][0]/L**4 for L in Lp]); s3e = np.array([S3[int(L)][1]/L**4 for L in Lp]); w = 1/s3e**2
 c3, c3e = (s3v*w).sum()/w.sum(), w.sum()**-.5
