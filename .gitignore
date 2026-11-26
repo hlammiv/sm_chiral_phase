@@ -1,0 +1,4 @@
+# Only the source files listed in README.md are tracked (added with `git add -f`).
+# Run outputs, logs, caches, notes and exploratory scripts stay local.
+*
+!.gitignore
