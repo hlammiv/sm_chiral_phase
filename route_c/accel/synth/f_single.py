@@ -24,9 +24,13 @@ extra = int(sys.argv[12]) if len(sys.argv) > 12 else 0
 V = int(np.prod(dims))
 p = np.meshgrid(*[2*np.pi*np.fft.fftfreq(d) for d in dims], indexing='ij')
 fvec = np.array([np.exp(1j*pm)-1 for pm in p]); p2 = sum(4*np.sin(pm/2)**2 for pm in p); p2[(0,)*4] = 1
-def field(rng):          # identical to f5_fast_run.field / chaos_split.field
+DROP = int(os.environ.get('KC_DROP_NSQ', '0'))   # diagnostic: remove photon modes with integer momentum n^2 <= DROP (0 = off)
+nsq = sum(n**2 for n in np.meshgrid(*[np.rint(np.fft.fftfreq(d)*d) for d in dims], indexing='ij'))
+def field(rng):          # identical to f5_fast_run.field / chaos_split.field (when DROP = 0)
     Ak = np.array([np.fft.fftn(rng.normal(size=dims)) for m in range(4)])/np.sqrt(p2)
     Ak[(slice(None),)+(0,)*4] = 0
+    if DROP:
+        Ak[:, nsq <= DROP] = 0
     Ak = Ak - fvec*(np.conj(fvec)*Ak).sum(0)/p2
     return np.array([np.fft.ifftn(Ak[m]).real for m in range(4)])
 
@@ -50,7 +54,7 @@ def work(args):
 
 if __name__ == '__main__':
     rng = np.random.default_rng(seed); rz = np.random.default_rng(seed + 777777); t0 = time.time()
-    print(f"# f_single dims={dims} pairs {c0}..{c1-1} seed={seed} npole={npole} dtype={dt.__name__} nb={nb} nproc={nproc}", flush=True)
+    print(f"# f_single dims={dims} pairs {c0}..{c1-1} seed={seed} npole={npole} dtype={dt.__name__} nb={nb} nproc={nproc} drop_nsq={DROP}", flush=True)
     jobs = []
     for c in range(c1):
         A = field(rng); B = field(rz)

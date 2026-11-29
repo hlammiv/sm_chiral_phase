@@ -2,6 +2,7 @@
    OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 nice -n 15 python3 -I test_kbar.py toy  [ntrial=2] [seed=1]
    ... test_kbar.py real2 [seed]        order-2 negative control with the gam5g anomaly (L=4, ~1 min)
    ... test_kbar.py real4 [seed]        one order-4 kappa with the gam5g anomaly: identity (1), timing (~15-30 min)
+   ... test_kbar.py real4L seed L       same momenta as the L = 4 run of this seed on an L^4 lattice (volume dependence)
    ... test_kbar.py real4gauge [seed] [leg]   gauge invariance of the real kappa in one leg (another ~15-30 min)
    ... test_kbar.py time L              one kappa evaluation at L (timing only)
 TOY: N_toy = sum_l g_l(Q) kappa_toy_l with kappa_toy an (arbitrary) gauge-invariant analytic symmetric current;
@@ -104,9 +105,10 @@ def real2(seed, L=4):
         e2 = es.copy(); e2[j] = fpure(ks[j])
         print(f"   pure-gauge leg {j}: |kappa|/|kappa_ref| = {np.abs(kb.kappa(ks, e2)).max()/np.abs(kap).max():.2e}")
 
-def real4(seed, L=4, gauge_leg=None):
+def real4(seed, L=4, gauge_leg=None, base=None):
+    """base: draw the momenta on a base^4 grid (same physical momenta and polarisations as the L = base run of this seed)"""
     Nf, P, poles = anom_vertex(L, 12); rng = np.random.default_rng(seed)
-    ks = moms(rng, L, 4); es = cpol(rng, 4)
+    ks = moms(rng, base or L, 4); es = cpol(rng, 4)
     if gauge_leg is not None:
         es[gauge_leg] = fpure(ks[gauge_leg])
     kb = Kbar(Nf); kb.grid = L
@@ -129,5 +131,7 @@ if __name__ == "__main__":
         real4(a[0] if a else 1)
     elif mode == "real4gauge":
         real4(a[0] if a else 1, gauge_leg=a[1] if len(a) > 1 else 0)
+    elif mode == "real4L":          # real4L seed L : momenta of the L = 4 run of this seed, on an L^4 lattice
+        real4(a[0], L=a[1], base=4)
     elif mode == "time":
         real4(1, L=a[0] if a else 6)

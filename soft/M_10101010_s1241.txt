@@ -1,0 +1,4 @@
+# f_single dims=(10, 10, 10, 10) pairs 0..29 seed=1241 npole=6 dtype=complex64 nb=32 nproc=1 drop_nsq=0
+conf 0: F5=+1.7250979928e-04 4320*F5=+7.45242333e-01  [10910s] total 10911s
+conf 1: F5=+4.8441103542e-04 4320*F5=+2.09265567e+00  [11803s] total 22713s
+conf 2: F5=+5.7220582855e-04 4320*F5=+2.47192918e+00  [14029s] total 36743s

@@ -1,0 +1,1 @@
+# f_single dims=(10, 10, 10, 10) pairs 0..11 seed=1263 npole=6 dtype=complex64 nb=32 nproc=1

@@ -16,6 +16,8 @@ import numpy as np, time
 from math import factorial
 import scipy.fft as sfft
 from scipy.special import ellipj, ellipk
+import os
+B0 = 4.0 + float(os.environ.get('KC_M0', '-1.0'))      # 4 + m0 (r = 1); default m0 = -1
 
 MAXORD = 5
 AX = (2, 3, 4, 5)
@@ -48,7 +50,7 @@ class Pert:
             self.bc.append(b)
         self.tw = tw; self.twc = np.conj(tw)
         pm = np.meshgrid(*[2*np.pi*np.arange(L)/L + (np.pi/L if apbc[m] else 0) for m, L in enumerate(dims)], indexing='ij')
-        b = 3.0 - sum(np.cos(p) for p in pm)
+        b = B0 - sum(np.cos(p) for p in pm)
         DW = b[..., None, None]*E + sum(1j*np.sin(p)[..., None, None]*g for p, g in zip(pm, gam))
         H0 = self.g5[:, None]*DW                                          # (dims,4,4)
         w, v = np.linalg.eigh(H0)
@@ -86,7 +88,7 @@ class Pert:
     def hk(self, pr, k):
         """order-k piece h_k of H(sA) = g5 D_W applied to the field with projections pr"""
         psi, Sp, Sm = pr
-        out = 3.0*psi if k == 0 else 0
+        out = B0*psi if k == 0 else 0
         for m in range(4):
             out = out + self.cp[k][m]*Sp[m] + np.roll(self.cm[k][m]*Sm[m], 1, axis=m+2)
         out[2:] *= -1

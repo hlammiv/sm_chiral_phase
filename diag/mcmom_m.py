@@ -23,6 +23,7 @@ import common as cm
 mode, size, term = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 nsamp, seed, npole, out = int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6]), sys.argv[7]
 rng = np.random.default_rng(seed)
+POL = cm.pol_sphere if __import__('os').environ.get('KC_POL', 'gauss') == 'sphere' else cm.pol   # polarisation law for the c5 term (same covariance)
 Q2 = 4320.0**2
 
 if mode == 'L':
@@ -74,7 +75,7 @@ with open(out, 'w') as fo:
             if kk is None:
                 est = 0.0
             else:
-                eps = np.array([cm.pol(k, rng) for k in kk])
+                eps = np.array([POL(k, rng) for k in kk])
                 g1, g2 = gam_pair(kk, eps)
                 est = Q2/120*w*(g1*np.conj(g2)).real            # estimate of M5/V
         else:

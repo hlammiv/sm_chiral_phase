@@ -18,7 +18,7 @@ Evaluated and rejected: numba stencil kernels (several layouts) were slower than
 import numpy as np, time
 import scipy.fft as sfft
 import scipy.sparse as sp
-from f5 import Pert
+from f5 import Pert, B0
 
 try:
     from scipy.sparse._sparsetools import csr_matvecs as _csr_matvecs
@@ -56,7 +56,7 @@ class PertFast(Pert):
             for s in range(4):
                 g = self.g5[s]
                 if k == 0:
-                    rows.append(s*V + x); cols.append(s*V + x); vals.append(np.full(V, 3.0*g, complex))
+                    rows.append(s*V + x); cols.append(s*V + x); vals.append(np.full(V, B0*g, complex))
                 for m in range(4):
                     ps, ph = self.perm[m][s], self.ph[m].ravel()[s]
                     cp = self.cp[k][m].ravel(); cm = self.cm[k][m].ravel()

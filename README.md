@@ -42,7 +42,13 @@ argument is given.
 |---|---|
 | `gam5.py`, `gam5m.py` | Momentum-space five-photon vertex of the phase |
 | `mcmom.py`, `mcmom_m.py` | `S5` by Monte Carlo over photon momenta, on an `L^4` lattice or in infinite volume. `mcmom.py mode(L|inf) size term(c5|c3) nsamp seed npole out` |
+| `mcmom2.py`, `mcmom2m.py` | As `mcmom.py`, with an exactly unbiased sampler that emphasises soft photon momenta (env `KC_IR="gamma,s0,rho"`) and fixed-norm polarisations (`KC_POL=sphere`); production `S5` on the lattice. `mcmom2m.py` takes the Wilson mass from `KC_M0` |
+| `mcinf.py` | `c5` in infinite volume: continuous photon momenta, loop momentum on a randomly offset grid, two independent evaluations per sample. `KC_FINE="4:16,2:24,1:32"` uses finer loop grids for samples with small `sum khat^2` (chosen from the photon momenta only, so the estimate stays unbiased); `KC_M0` sets the Wilson mass. `mcinf.py N nsamp seed npole out` |
+| `mcmom_pt.py` | Paired `S5` for the fixed-basis and parallel-transport phase prescriptions |
+| `inf_c5_combine.py` | Combines the infinite-volume runs: `sum khat^2 >= 4` from all samples, `< 4` from the fine-grid runs only. `python3 diag/inf_c5_combine.py [4] [m05|m10|m15]` from the repository root |
+| `summary_table.py` | Every number in the tables, with calibrated asymmetric errors and the cross-checks between independent determinations. `cd diag; python3 -I summary_table.py` |
 | `c3det/run2.py`, `c3det/run2m.py` | `S3` with the tadpole photon summed exactly. `run2.py mode size nsamp seed npole out tw pol dtype gamma s0 rho` |
+| `c3det/run2s.py`, `c3det/run2sm.py`, `c3det/run2l.py`, `c3det/engine6l.py` | `run2.py` with extra emphasis on the softest photon leg (env `KC_S3MIN`, exact pmf, unbiased); `run2l.py` and `engine6l.py` give the same numbers with memory linear in the volume (`lean_tests.py` checks this) |
 | `c3det/engine*.py`, `c3det/run.py` | Engines and base sampler used by `run2.py` |
 | `c3det/analyze.py` | Mean, error, bootstrap interval and tail diagnostics of the sampler outputs |
 | `gam5g.py`, `test_gauge.py` | Vertices for two phase prescriptions (fixed reference basis and parallel transport) and the anomaly; gauge-variation tests |
@@ -55,8 +61,9 @@ argument is given.
 | Location | Content |
 |---|---|
 | `route_c/data/` | Per-configuration results: `F5` on single configurations (`f5*`, `fsingle*`) and circle-estimator pairs (`circle*`), for `L = 5` to `10`. The subfolders `a/` and `b/` are independent sets of runs |
-| `diag/out/` | Per-sample estimates of `S5/V`: `L<L>_c5*` on an `L^4` lattice (`L16_c5i*`: `L = 16`, from a sampler that emphasises soft photon momenta; the estimate is the first column), `inf<N>_c5*` in infinite volume (`_m05`, `_m10`, `_m15` label the Wilson mass `m0 = -0.5, -1, -1.5`), and the output of `misumi_check.py` |
-| `diag/c3det/out/` | Per-sample estimates of `S3/V` from `run.py`, `run2.py` and `run2m.py` (first column), with the sampler settings in the header line |
+| `diag/out/` | Per-sample estimates of `S5/V`: `L<L>_c5*` on an `L^4` lattice (`L<L>_c5i*`: from `mcmom2.py`; the estimate is the first column), `inf<N>_c5*` in infinite volume (`inf8si_*`, `inf8sf_*`: from `mcinf.py`, without and with the fine loop grids; `_m05`, `_m10`, `_m15` label the Wilson mass `m0 = -0.5, -1, -1.5`), and the output of `misumi_check.py` |
+| `diag/c3det/out/` | Per-sample estimates of `S3/V` (first column), with the sampler settings in the header line: `c3m_*` from `run2s.py`/`run2l.py` (softest-leg sampler), the others from `run.py`, `run2.py` and `run2m.py` |
+| `soft/` | Per-configuration `F5` from `f_single.py` for `L = 3` to `10` (`M_*`), the lowest-shell study (`B1_*`), and paired estimates of the two phase prescriptions (`E_*`) |
 
 File names end in the random seed. Samples from files of the same kind are pooled.
 
