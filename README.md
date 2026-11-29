@@ -55,7 +55,7 @@ argument is given.
 | Location | Content |
 |---|---|
 | `route_c/data/` | Per-configuration results: `F5` on single configurations (`f5*`, `fsingle*`) and circle-estimator pairs (`circle*`), for `L = 5` to `10`. The subfolders `a/` and `b/` are independent sets of runs |
-| `diag/out/` | Per-sample estimates of `S5/V`: `L<L>_c5*` on an `L^4` lattice, `inf<N>_c5*` in infinite volume (`_m05`, `_m10`, `_m15` label the Wilson mass `m0 = -0.5, -1, -1.5`), and the output of `misumi_check.py` |
+| `diag/out/` | Per-sample estimates of `S5/V`: `L<L>_c5*` on an `L^4` lattice (`L16_c5i*`: `L = 16`, from a sampler that emphasises soft photon momenta; the estimate is the first column), `inf<N>_c5*` in infinite volume (`_m05`, `_m10`, `_m15` label the Wilson mass `m0 = -0.5, -1, -1.5`), and the output of `misumi_check.py` |
 | `diag/c3det/out/` | Per-sample estimates of `S3/V` from `run.py`, `run2.py` and `run2m.py` (first column), with the sampler settings in the header line |
 
 File names end in the random seed. Samples from files of the same kind are pooled.
